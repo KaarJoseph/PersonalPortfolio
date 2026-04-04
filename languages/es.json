@@ -8,24 +8,28 @@
   },
   "home": {
     "slide1_greeting": "¡Hola! Soy",
-    "slide1_title": "Ingeniero en Ciencias de la Computación",
-    "slide1_description": "Ingeniero en Ciencias de la Computación apasionado por la innovación y el desarrollo de soluciones tecnológicas.",
+    "slide1_name": "Kaar Joseph",
+    "slide1_title": "Creatividad, tecnología y propósito",
+    "slide1_description": "Me gusta construir cosas útiles, aprender en equipo y aportar desde la tecnología con una mirada humana.",
     "slide2_title": "Desarrollador Web",
     "slide2_subtitle": "Construyendo soluciones digitales",
-    "slide2_description": "Apasionado por crear aplicaciones y sistemas web que optimicen la experiencia del usuario.",
+    "slide2_description": "Apasionado por crear aplicaciones web y sistemas que optimicen la experiencia del usuario.",
     "slide3_title": "Innovador Digital",
     "slide3_subtitle": "Soluciones para el futuro",
-    "slide3_description": "Trabajando con las tecnologías más recientes para mejorar la interacción digital y optimizar procesos.",
+    "slide3_description": "Trabajando con las últimas tecnologías para mejorar la interacción digital y optimizar procesos.",
     "slide4_title": "Ingeniero y Creativo",
     "slide4_subtitle": "Soluciones tecnológicas",
-    "slide4_description": "Enfocado en crear soluciones innovadoras que transformen el mundo digital.",
+    "slide4_description": "Enfocado en la creación de soluciones innovadoras que transformen el mundo digital.",
     "cv_button": "Descargar CV",
     "contact_button": "Contacto"
   },
   "sobre-mi": {
     "title": "Sobre mí",
-    "texto_sobreMi-parrafo1": "Soy Ingeniero en Ciencias de la Computación con una gran pasión por crear soluciones innovadoras y eficientes. Como joven Shuar, aporto una perspectiva única que combina determinación, creatividad y un fuerte sentido de comunidad. A lo largo de mi carrera, me he especializado en diseñar sistemas eficientes, optimizar algoritmos e implementar soluciones tecnológicas avanzadas. Mi formación me ha proporcionado una base sólida en arquitectura de software, inteligencia artificial y procesamiento de datos, áreas donde me apasiona innovar y aplicar nuevas metodologías.",
-    "texto_sobreMi-parrafo2": "Más allá de los aspectos técnicos, creo firmemente en el impacto positivo de la tecnología en la sociedad. Me motiva participar en proyectos que transformen industrias y mejoren la vida de las personas mediante el desarrollo de herramientas inteligentes y eficientes. Con una mentalidad de mejora continua, siempre busco la excelencia y nuevas oportunidades para aprender, colaborar y aportar soluciones que generen valor."
+    "full_name_heading": "Kaar Joseph Mashingashi Unkuch",
+    "degree_line": "Ingeniero en Ciencias de la Computación, UPS · 2025",
+    "texto_sobreMi-parrafo1": "Soy joven shuar. Me formé como ingeniero en Ciencias de la Computación en la Universidad Politécnica Salesiana. Me interesa acercar la tecnología a quien la necesita, con calma y orden. Prefiero escuchar antes de construir, mantener el trabajo bien organizado y buscar interfaces más claras, útiles y cercanas a las personas.",
+    "texto_sobreMi-parrafo2": "Trabajo en desarrollo de software y en acompañamiento técnico. He respaldado sitios y plataformas institucionales, atendiendo rendimiento, disponibilidad y la experiencia de quien las usa cada día. También participo en productos digitales para entornos financieros y cooperativos, donde la precisión y la confianza son tan importantes como el código. En Corporación UNSA aporté al sitio web institucional y a iniciativas que combinan comunidad y tecnología.",
+    "texto_sobreMi-parrafo3": "En mi práctica acompaño procesos que van del diseño de interfaz al despliegue, con criterio de producto y atención al detalle. Considero que la tecnología debe contribuir al bienestar. Sigo formándome, comparto conocimiento cuando corresponde y procuro dejar documentado lo construido. Las consultas y propuestas de colaboración pueden canalizarse a través de la sección de contacto de esta página."
   },
   "habilidades": {
     "title": "Habilidades",
@@ -36,12 +40,12 @@
   },
   "formacion": {
     "title": "Formación",
-    "formacion1": "Ingeniería en Ciencias de la Computación - Universidad Politécnica Salesiana",
+    "formacion1": "Ingeniería en Ciencias de la Computación — Universidad Politécnica Salesiana",
     "tiempo-formacion1": "2020 - 2025",
-    "formacion2": "Bootcamp Rethos - Universidad Politécnica Salesiana",
+    "formacion2": "Bootcamp Rethos — Universidad Politécnica Salesiana",
     "tiempo-formacion2": "Agosto 2024",
-    "formacion3": "Colaborador en proyectos tecnológicos y comunitarios - Corporación UNSA",
-    "tiempo-formacion3": "2020 - Actualidad"
+    "formacion3": "Colaborador en proyectos tecnológicos, comunicación y comunidad — Corporación UNSA",
+    "tiempo-formacion3": "2020 - 2024"
   },
   "proyectos": {
     "title": "Proyectos",
@@ -57,17 +61,28 @@
       "view_image": "Ver imagen",
       "view_repo": "Ver repositorio"
     },
-    "invitacion-github": "¿Te gustaría conocer más sobre mi trabajo y descubrir otros proyectos desarrollados? Visita mi repositorio de GitHub."
+    "invitacion-github-intro": "Visita mi perfil de GitHub en el siguiente enlace para conocer más sobre mis proyectos personales.",
+    "invitacion-github-btn": "Ver mi perfil en GitHub",
+    "title-proyecto4": "Plataforma BIOSHUAR",
+    "info-proyecto4": "Participación en la plataforma BIOSHUAR en el marco de la organización cooperativa del sector financiero: apoyo a procesos digitales alineados a sus políticas internas, a la gestión de información y a la atención a socios. Las actividades incluyen desarrollo, mantenimiento y coordinación con equipos y áreas para sostener la continuidad del servicio y la confidencialidad de los datos. Los sistemas, entornos y código son propiedad de la institución y no se ofrecen en repositorios públicos.",
+    "title-proyecto5": "Plataforma Yusa",
+    "info-proyecto5": "Colaboración técnica en la plataforma Yusa como herramienta institucional para la operación y la comunicación al interior de la organización. El trabajo se ajusta a lineamientos de la entidad en materia de seguridad, roles y uso de la información, con foco en estabilidad, usabilidad y acompañamiento a quienes la utilizan día a día. Los activos, integraciones y el código fuente permanecen bajo custodia y políticas de la organización; no se publican en GitHub ni en canales abiertos.",
+    "title-proyecto6": "Corporación UNSA · sitio web institucional",
+    "info-proyecto6": "Apoyo al sitio web institucional de Corporación UNSA y a iniciativas que articulan comunidad, comunicación y tecnología, en coherencia con la misión y la imagen corporativa. La colaboración se circunscribe a entregables y canales definidos por la corporación, respetando criterios editoriales y de publicación. El material, el código y las integraciones son propiedad de UNSA; no comparto repositorio ni vistas ampliadas más allá de lo autorizado y mostrado en esta referencia visual.",
+    "view_image_blocked": "Vista no disponible",
+    "view_repo_blocked": "Repositorio no disponible"
   },
   "contacto": {
     "title": "Contacto",
-    "subtitle": "¿Interesado en colaborar en tu próximo proyecto? Llena el siguiente formulario y te contactaré en breve para conversar sobre cómo podemos lograr tus objetivos con excelencia.",
-    "text": "📩 Contáctame aquí",
+    "lead": "Cuéntame tu idea o consulta por WhatsApp, o envíame un mensaje por aquí.",
+    "wa_label": "Escríbeme por WhatsApp",
+    "form_title": "O envíame un mensaje por aquí",
+    "after_form": "¿Prefieres otro canal? También puedes escribirme directamente a kaarunkuch@gmail.com.",
     "btn-enviar": "Enviar mensaje"
   },
   "footer": {
     "social-text": "También puedes ver mis otras redes:",
-    "copyright": "© 2025 KaarJoseph. Todos los derechos reservados.",
-    "developed": "Desarrollado con orgullo desde la Amazonía ecuatoriana. 💚"
+    "copyright": "© 2026 KaarJoseph. Todos los derechos reservados.",
+    "developed": "Desarrollado con orgullo desde la Amazonía ecuatoriana."
   }
 }

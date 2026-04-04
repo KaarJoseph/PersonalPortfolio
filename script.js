@@ -60,14 +60,23 @@ const changeLanguage = async (language) => {
 // Función para actualizar botones de proyectos
 function updateProjectButtons(texts) {
     if (!texts?.proyectos?.buttons) return;
-    
-    // Botones Ver Imagen/Repositorio
-    document.querySelectorAll('.btn_viewImage span').forEach(span => {
-        span.textContent = texts.proyectos.buttons.view_image;
-    });
 
-    document.querySelectorAll('.btn_repo span').forEach(span => {
-        span.textContent = texts.proyectos.buttons.view_repo;
+    document.querySelectorAll('.cards--proyectos').forEach((card) => {
+        const institutional = card.classList.contains('cards--proyectos--institutional');
+        const imgSpan = card.querySelector('.btn_viewImage span');
+        const repoSpan = card.querySelector('.btn_repo span');
+        if (!imgSpan || !repoSpan) return;
+        if (institutional) {
+            if (texts.proyectos.view_image_blocked) {
+                imgSpan.textContent = texts.proyectos.view_image_blocked;
+            }
+            if (texts.proyectos.view_repo_blocked) {
+                repoSpan.textContent = texts.proyectos.view_repo_blocked;
+            }
+        } else {
+            imgSpan.textContent = texts.proyectos.buttons.view_image;
+            repoSpan.textContent = texts.proyectos.buttons.view_repo;
+        }
     });
 
     // Botones Ver más/menos
@@ -216,31 +225,12 @@ function initSlider() {
     setInterval(() => moveSlide(1), 3000);
 }
 
-/* ===== Modal de imágenes ===== */
 function initImageModal() {
-    function openModal(imgId) {
-        const modal = document.getElementById('modal');
-        const modalImg = document.getElementById('modal-img');
-        const img = document.getElementById(imgId);
-        
-        if (modal && modalImg && img) {
-            modal.style.display = "block";
-            modalImg.src = img.src;
-        }
-    }
-
-    function closeModal() {
-        const modal = document.getElementById('modal');
-        if (modal) modal.style.display = "none";
-    }
-
-    // Event listeners
     window.addEventListener('click', (event) => {
         if (event.target === document.getElementById('modal')) {
             closeModal();
         }
     });
-
     document.querySelector('.close-btn')?.addEventListener('click', closeModal);
 }
 
@@ -255,40 +245,103 @@ function initAnimations() {
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.cards--proyectos').forEach(card => {
+        if (card.closest('.proyectos-carousel')) return;
         observer.observe(card);
     });
 }
 
+function initProjectsCarousel() {
+    const track = document.getElementById('proyectos-carousel-track');
+    const wrap = document.getElementById('proyectos-carousel');
+    if (!track || !wrap) return;
+
+    const originals = [...track.querySelectorAll('.cards--proyectos')];
+    originals.forEach((card) => {
+        card.classList.add('appear');
+        card.style.opacity = '1';
+    });
+
+    originals.forEach((card) => {
+        track.appendChild(card.cloneNode(true));
+    });
+
+    wrap.addEventListener('mouseenter', () => wrap.classList.add('is-paused'));
+    wrap.addEventListener('mouseleave', () => wrap.classList.remove('is-paused'));
+    wrap.addEventListener('focusin', () => wrap.classList.add('is-paused'));
+    wrap.addEventListener('focusout', (e) => {
+        if (!wrap.contains(e.relatedTarget)) wrap.classList.remove('is-paused');
+    });
+}
+
+function initSectionBubbles() {
+    document.querySelectorAll('.section-bubbles').forEach((container) => {
+        let n = 15;
+        if (container.classList.contains('section-bubbles--contact')) n = 19;
+        else if (container.classList.contains('section-bubbles--deep')) n = 23;
+        for (let i = 0; i < n; i += 1) {
+            const b = document.createElement('span');
+            b.className = 'ambient-bubble';
+            b.style.setProperty('--bx', `${8 + Math.random() * 84}%`);
+            b.style.setProperty('--bs', `${0.35 + Math.random() * 1.1}`);
+            b.style.setProperty('--bd', `${22 + Math.random() * 28}s`);
+            b.style.setProperty('--bdelay', `${-Math.random() * 50}s`);
+            container.appendChild(b);
+        }
+    });
+}
+
+function initContactReveal() {
+    const el = document.getElementById('contacto');
+    if (!el) return;
+    const io = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) el.classList.add('is-visible');
+            });
+        },
+        { threshold: 0.15 }
+    );
+    io.observe(el);
+}
+
 /* ===== Inicialización ===== */
 document.addEventListener('DOMContentLoaded', async () => {
-    // Cargar idioma por defecto
     await changeLanguage('es');
-    
-    // Inicializar componentes
+
+    initSectionBubbles();
     initSlider();
     initImageModal();
+    initProjectsCarousel();
     initAnimations();
     initViewMoreButtons();
-    
-    // Event listener para banderas de idioma
+    initContactReveal();
+
     flagsElement.addEventListener('click', (e) => {
         const language = e.target.parentElement.dataset.language;
         if (language) changeLanguage(language);
     });
 });
 
-/* ===== Modal de imágenes ===== */
-// Mover estas funciones al ámbito global
-function openModal(imgId) {
+function openModalSrc(src) {
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modal-img');
-    const img = document.getElementById(imgId);
-    
-    if (modal && modalImg && img) {
-        modal.style.display = "block";
-        modalImg.src = img.src;
-        document.body.style.overflow = 'hidden'; // Evitar scroll cuando el modal está abierto
+    if (modal && modalImg && src) {
+        modal.style.display = 'block';
+        modalImg.src = src;
+        document.body.style.overflow = 'hidden';
     }
+}
+
+function openModalFromCard(btn) {
+    const card = btn.closest('.cards--proyectos');
+    if (card?.classList.contains('cards--proyectos--institutional')) return;
+    const img = card?.querySelector('.project-card__image');
+    if (img?.src) openModalSrc(img.src);
+}
+
+function openModal(imgId) {
+    const el = document.getElementById(imgId);
+    if (el?.src) openModalSrc(el.src);
 }
 
 function closeModal() {
