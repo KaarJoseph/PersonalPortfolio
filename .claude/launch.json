@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"portafolio","runtimeExecutable":"node","runtimeArgs":["src/ver.mjs"],"port":4180}]}
